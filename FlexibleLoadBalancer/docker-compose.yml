@@ -1,0 +1,22 @@
+version: '3'
+services:
+
+  app:
+    build: ./app-service
+    # Port yok — dış dünyaya kapalı, sadece nginx erişir
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - app
+
+  monitor:
+    build: ./monitor-service
+    ports:
+      - "8081:8001"
+    depends_on:
+      - app
